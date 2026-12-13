@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="A school redesign concept for the James Bond 007 Museum in Nybro, Sweden."
+    />
+    <title>James Bond 007 Museum — School Redesign</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body id="top">
+    <!-- Nielsen #7: a skip link gives keyboard users a faster route to the content. -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="James Bond 007 Museum, back to top">
+          <span class="brand-mark" aria-hidden="true">007</span>
+          <span>James Bond 007 Museum</span>
+        </a>
+
+        <button
+          class="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span class="menu-label">Menu</span>
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+
+        <!-- Nielsen #6: visible, familiar navigation keeps destinations recognizable. -->
+        <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+          <a href="#visit">Visit</a>
+          <a href="#collection">Collection</a>
+          <a href="#shop">Shop</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!--
+      Nielsen #1: the notice communicates current status.
+      Add a real ISO date to data-end-date when a closure is announced; script.js then
+      hides the notice after that date. No closure date is invented for this concept.
+    -->
+    <aside class="closure-notice" id="closure-notice" data-end-date="" aria-label="Museum notice">
+      <div class="content-width">
+        <strong>Visitor notice</strong>
+        <span>No closure dates are currently announced.</span>
+      </div>
+    </aside>
+
+    <main id="main-content">
+      <section class="hero content-width" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Nybro, Sweden</p>
+          <h1 id="hero-title">James Bond 007 Museum</h1>
+          <p class="hero-intro">A collection since 1965</p>
+          <!-- Nielsen #8: one prominent action keeps the hero focused and minimal. -->
+          <a class="button button-primary" href="#booking">Book a visit</a>
+        </div>
+        <img
+          class="hero-photo content-image"
+          src="images/museum-exterior.jpg"
+          width="800"
+          height="500"
+          alt="James Bond 007 Museum exterior in Nybro with three collection cars parked outside"
+          fetchpriority="high"
+        />
+      </section>
+
+      <!-- Nielsen #2: visitor information uses familiar real-world terms and time formats. -->
+      <section class="section section-tinted" id="visit" aria-labelledby="visit-title">
+        <div class="content-width">
+          <p class="section-number" aria-hidden="true">01</p>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Before you arrive</p>
+              <h2 id="visit-title">Plan your visit</h2>
+            </div>
+            <p>Everything needed to prepare for a visit, at a glance.</p>
+          </div>
+
+          <div class="info-grid">
+            <article class="info-card">
+              <span class="card-index" aria-hidden="true">01</span>
+              <h3>Hours</h3>
+              <p><strong>10.00–17.00</strong></p>
+              <p>Lunch 13.00–14.00</p>
+            </article>
+            <article class="info-card">
+              <span class="card-index" aria-hidden="true">02</span>
+              <h3>Booking</h3>
+              <p>Book by text message</p>
+              <a href="sms:+46734477007">+46 73 447 70 07</a>
+            </article>
+            <article class="info-card">
+              <span class="card-index" aria-hidden="true">03</span>
+              <h3>Location</h3>
+              <p>Nybro, Sweden</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=James+Bond+007+Museum+Nybro+Sweden"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open map <span class="external-icon" aria-hidden="true">↗</span>
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="collection" aria-labelledby="collection-title">
+        <div class="content-width">
+          <p class="section-number" aria-hidden="true">02</p>
+          <div class="section-heading collection-heading">
+            <div>
+              <p class="eyebrow">Four highlights</p>
+              <h2 id="collection-title">Explore the collection</h2>
+            </div>
+            <label class="search-field" for="collection-search">
+              <span>Search exhibits</span>
+              <span class="search-input-wrap">
+                <input
+                  id="collection-search"
+                  type="search"
+                  placeholder="Try “BMW” or “Casino Royale”"
+                  autocomplete="off"
+                />
+                <span aria-hidden="true">⌕</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Nielsen #1: this live result count makes the filter's effect immediately visible. -->
+          <p class="result-status" id="result-status" role="status" aria-live="polite">
+            Showing 4 exhibits
+          </p>
+
+          <div class="collection-grid" id="collection-grid">
+            <article class="exhibit-card" data-search="jaguar e-type casino royale 1967">
+              <img
+                class="exhibit-photo content-image"
+                src="images/jaguar-e-type.jpg"
+                width="800"
+                height="523"
+                alt="Green Jaguar E-type displayed inside the museum"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="exhibit-copy">
+                <p class="exhibit-year">1967</p>
+                <h3>Jaguar E-type</h3>
+                <p>Casino Royale</p>
+              </div>
+            </article>
+            <article class="exhibit-card" data-search="bmw z3 goldeneye">
+              <img
+                class="exhibit-photo content-image"
+                src="images/bmw-z3.jpg"
+                width="554"
+                height="554"
+                alt="Blue BMW Z3 roadster displayed indoors"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="exhibit-copy">
+                <p class="exhibit-year">Collection</p>
+                <h3>BMW Z3</h3>
+                <p>GoldenEye</p>
+              </div>
+            </article>
+            <article class="exhibit-card" data-search="aston martin vantage casino royale 2006">
+              <img
+                class="exhibit-photo content-image"
+                src="images/aston-martin-vantage.jpg"
+                width="549"
+                height="310"
+                alt="Grey Aston Martin Vantage displayed outside the museum"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="exhibit-copy">
+                <p class="exhibit-year">2006</p>
+                <h3>Aston Martin Vantage</h3>
+                <p>Casino Royale</p>
+              </div>
+            </article>
+            <article class="exhibit-card" data-search="bmw motorcycle bike tomorrow never dies">
+              <img
+                class="exhibit-photo content-image"
+                src="images/bmw-motorcycle.jpg"
+                width="638"
+                height="426"
+                alt="Silver BMW motorcycle displayed inside the museum"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="exhibit-copy">
+                <p class="exhibit-year">Collection</p>
+                <h3>BMW motorcycle</h3>
+                <p>Tomorrow Never Dies</p>
+              </div>
+            </article>
+          </div>
+          <p class="empty-state" id="empty-state" hidden>
+            No exhibits match that search. Try a vehicle or film title.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="shop" aria-labelledby="shop-title">
+        <div class="content-width">
+          <p class="section-number section-number-light" aria-hidden="true">03</p>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow eyebrow-light">Read, discover, ask</p>
+              <h2 id="shop-title">Shop and about</h2>
+            </div>
+            <p>The story behind the collection and practical answers.</p>
+          </div>
+
+          <div class="about-grid" id="about">
+            <article class="about-card">
+              <p class="card-kicker">The book</p>
+              <h3>A Father Figure</h3>
+              <p>By Gunnar Schäfer</p>
+            </article>
+            <article class="about-card">
+              <p class="card-kicker">Separate business</p>
+              <h3>Car parts</h3>
+              <p>Car parts are kept separate from the museum.</p>
+            </article>
+            <article class="about-card faq-card">
+              <p class="card-kicker">Need to know</p>
+              <h3>Frequently asked questions</h3>
+              <!-- Nielsen #10: concise, task-focused help is available in context. -->
+              <details>
+                <summary>How do I book?</summary>
+                <p>This demo form only sends an automated email. To really visit, text the museum.</p>
+              </details>
+              <details>
+                <summary>Is there a lunch break?</summary>
+                <p>Yes. Lunch is 13.00–14.00.</p>
+              </details>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section booking-section" id="booking" aria-labelledby="booking-title">
+        <div class="content-width booking-layout">
+          <div class="booking-intro">
+            <p class="section-number" aria-hidden="true">04</p>
+            <p class="eyebrow">Start your request</p>
+            <h2 id="booking-title">Book a visit</h2>
+            <p>
+              Fill in your details and we’ll email you a reply. This is a school project, so no visit is booked.
+            </p>
+          </div>
+
+          <!-- Nielsen #5: required fields and a minimum date prevent avoidable booking errors. -->
+          <form id="booking-form" novalidate>
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="visitor-name">Your name <span aria-hidden="true">*</span></label>
+                <input
+                  id="visitor-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  aria-describedby="name-error"
+                  required
+                />
+                <p class="field-error" id="name-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="visit-date">Preferred date <span aria-hidden="true">*</span></label>
+                <input
+                  id="visit-date"
+                  name="date"
+                  type="date"
+                  aria-describedby="date-error"
+                  required
+                />
+                <p class="field-error" id="date-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field-group field-full">
+                <label for="visitor-email">Your email <span aria-hidden="true">*</span></label>
+                <input id="visitor-email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required />
+                <p class="field-error" id="email-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field-group field-full">
+                <label for="visitor-message">
+                  Message <span class="optional">(optional)</span>
+                </label>
+                <textarea
+                  id="visitor-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Add any details you want the museum to know"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Nielsen #9: the summary explains exactly how to recover from form errors. -->
+            <div class="form-error-summary" id="form-error-summary" role="alert" hidden></div>
+            <p class="form-note">School project: no real booking is made. Your name and email are used only to send you an automated reply.</p>
+            <p class="form-note" id="booking-status" role="status"></p>
+            <button class="button button-primary form-submit" type="submit">
+              Send request
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="content-width footer-inner">
+        <div>
+          <p class="footer-label">Contact</p>
+          <a href="mailto:nybrobildelar@gmail.com">nybrobildelar@gmail.com</a>
+        </div>
+        <!-- Nielsen #3: back to top gives users an easy way to leave the page's current position. -->
+        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </body>
+</html>
